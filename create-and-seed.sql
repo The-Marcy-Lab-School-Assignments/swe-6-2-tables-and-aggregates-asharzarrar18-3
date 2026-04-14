@@ -1,18 +1,5 @@
 -- create-and-seed.sql
 -- Design and seed a table for ONE of the following scenarios:
---
---   A. A restaurant menu
---      Suggested columns: name, cuisine, price, vegetarian, calories, available
---
---   B. A music library
---      Suggested columns: title, artist, genre, year, duration_seconds, streams
---
---   C. A gym class schedule
---      Suggested columns: class_name, instructor, day_of_week, capacity, enrolled, difficulty
---
---   D. A movie collection
---      Suggested columns: title, director, genre, year, runtime_minutes, rating
---
 --   E. A bookstore inventory
 --      Suggested columns: title, author, genre, price, pages, in_stock
 --
@@ -32,15 +19,35 @@
 -- ============================================================
 -- Step 1: Create the database
 -- ============================================================
+CREATE DATABASE bookstore_inventory_db;
 
-
+\connect bookstore_inventory_db
 
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
 
-
+CREATE TABLE IF NOT EXISTS books (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(150) NOT NULL UNIQUE,
+    author VARCHAR(100) NOT NULL,
+    genre VARCHAR(50) NOT NULL,
+    price NUMERIC(6,2) NOT NULL DEFAULT 0.00,
+    pages INTEGER NOT NULL,
+    in_stock BOOLEAN NOT NULL DEFAULT true
+);
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+INSERT INTO books (title, author, genre, price, pages, in_stock)
+VALUES
+    ('The Great Gatsby', 'F. Scott Fitzgerald', 'Classic', 10.99, 180, true),
+    ('1984', 'George Orwell', 'Dystopian', 9.99, 328, true),
+    ('To Kill a Mockingbird', 'Harper Lee', 'Classic', 12.50, 281, true),
+    ('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', 14.25, 310, true),
+    ('Dune', 'Frank Herbert', 'Science Fiction', 15.99, 412, false),
+    ('Pride and Prejudice', 'Jane Austen', 'Romance', 8.75, 279, true),
+    ('The Catcher in the Rye', 'J.D. Salinger', 'Fiction', 11.40, 214, true),
+    ('Brave New World', 'Aldous Huxley', 'Dystopian', 13.20, 268, false)
+ON CONFLICT (title) DO NOTHING;
